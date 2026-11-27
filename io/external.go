@@ -52,6 +52,7 @@ func Pipeline(cmds ...*exec.Cmd) (pipeLineOutput, collectedStandardError []byte)
 	// Collect the output from the command(s)
 	var output bytes.Buffer
 	var stderr bytes.Buffer
+	stderrs := make([]bytes.Buffer, len(cmds))
 
 	last := len(cmds) - 1
 	for i, cmd := range cmds[:last] {
@@ -60,12 +61,12 @@ func Pipeline(cmds ...*exec.Cmd) (pipeLineOutput, collectedStandardError []byte)
 		if cmds[i+1].Stdin, err = cmd.StdoutPipe(); err != nil {
 			chk.Panic("%v\n", err)
 		}
-		// Connect each command's stderr to a buffer
-		cmd.Stderr = &stderr
+		// Connect each command's stderr to its own buffer
+		cmd.Stderr = &stderrs[i]
 	}
 
 	// Connect the output and error for the last command
-	cmds[last].Stdout, cmds[last].Stderr = &output, &stderr
+	cmds[last].Stdout, cmds[last].Stderr = &output, &stderrs[last]
 
 	// Start each command
 	for _, cmd := range cmds {
@@ -79,6 +80,10 @@ func Pipeline(cmds ...*exec.Cmd) (pipeLineOutput, collectedStandardError []byte)
 		if err := cmd.Wait(); err != nil {
 			chk.Panic("%v\n", err)
 		}
+	}
+
+	for i := range stderrs {
+		stderr.Write(stderrs[i].Bytes())
 	}
 
 	// Return the pipeline output and the collected standard error
