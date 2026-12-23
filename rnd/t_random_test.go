@@ -123,6 +123,32 @@ func Test_GOshuffleInts01(tst *testing.T) {
 	chk.Ints(tst, "shufled", shufled, utl.IntRange(n))
 }
 
+func Test_GOshuffle02(tst *testing.T) {
+
+	//verbose()
+	chk.PrintTitle("GOshuffle02. All orders are possible")
+
+	Init(0)
+
+	ints := make(map[[3]int]int)
+	floats := make(map[[3]float64]int)
+	for i := 0; i < 6000; i++ {
+		a := [3]int{1, 2, 3}
+		IntShuffle(a[:])
+		ints[a]++
+		b := [3]float64{1, 2, 3}
+		Shuffle(b[:])
+		floats[b]++
+	}
+	io.Pforan("ints = %v\nfloats = %v\n", ints, floats)
+	if len(ints) != 6 {
+		tst.Errorf("there are 6 orders, found only %d", len(ints))
+	}
+	if len(floats) != 6 {
+		tst.Errorf("there are 6 orders, found only %d", len(floats))
+	}
+}
+
 func Test_getunique01(tst *testing.T) {
 
 	//verbose()

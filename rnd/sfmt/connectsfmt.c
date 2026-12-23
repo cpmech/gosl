@@ -25,7 +25,7 @@ void SfmtShuffle(LONG *values, LONG size) {
     uint64_t j;
     LONG tmp;
     for (uint64_t i=size-1; i>0; i--) {
-        j = sfmt_genrand_uint64(&GLOBAL_SFMT) % i;
+        j = sfmt_genrand_uint64(&GLOBAL_SFMT) % (i + 1);
         tmp = values[j];
         values[j] = values[i];
         values[i] = tmp;
