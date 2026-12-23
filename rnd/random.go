@@ -139,7 +139,7 @@ func IntGetUniqueN(start, endp1, n int) (selected []int) {
 func IntShuffle(values []int) {
 	var j, tmp int
 	for i := len(values) - 1; i > 0; i-- {
-		j = rand.Int() % i
+		j = rand.Int() % (i + 1)
 		tmp = values[j]
 		values[j] = values[i]
 		values[i] = tmp
@@ -159,7 +159,7 @@ func Shuffle(values []float64) {
 	var tmp float64
 	var j int
 	for i := len(values) - 1; i > 0; i-- {
-		j = rand.Int() % i
+		j = rand.Int() % (i + 1)
 		tmp = values[j]
 		values[j] = values[i]
 		values[i] = tmp

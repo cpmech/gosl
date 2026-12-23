@@ -94,3 +94,22 @@ func Test_MTshuffleInts01(tst *testing.T) {
 	io.Pforan("sorted = %v\n", nums)
 	chk.Ints(tst, "nums", nums, utl.IntRange(n))
 }
+
+func Test_MTshuffleInts02(tst *testing.T) {
+
+	//verbose()
+	chk.PrintTitle("MTshuffleInts02. All orders are possible")
+
+	MTinit(0)
+
+	ints := make(map[[3]int]int)
+	for i := 0; i < 6000; i++ {
+		a := [3]int{1, 2, 3}
+		MTintShuffle(a[:])
+		ints[a]++
+	}
+	io.Pforan("ints = %v\n", ints)
+	if len(ints) != 6 {
+		tst.Errorf("there are 6 orders, found only %d", len(ints))
+	}
+}
